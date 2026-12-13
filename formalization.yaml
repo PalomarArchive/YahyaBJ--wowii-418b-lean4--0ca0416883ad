@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II: Conjecture 418b"
+  description: >-
+    A standalone Lean 4 and Mathlib v4.36.0 independent proof of Conjecture 418b
+    from E. DeLaViña's Written on the Wall II (Conjectures of Graffiti.pc). For
+    every finite simple connected graph G on more than three vertices, the
+    theorem proves i(G) <= alpha(G[V - A]) + |E(G[N(A)])| * p(G), where i(G) is
+    the independent domination number, alpha(G[V - A]) is the independence
+    number after deleting the set A of minimum-degree vertices, N(A) is the open
+    neighborhood of A, |E(G[N(A)])| is the number of internal edges in N(A), and
+    p(G) is the path covering number. The statement and six supporting graph
+    definitions are copied verbatim from google-deepmind/formal-conjectures.
+    This proof was developed independently of Luke Ivers's 2026-12-12 Zenodo
+    formalization (doi:10.5281/zenodo.25133514) and splits the internal edges of
+    N(A) into A-incident edges E1 and outer edges E2 inside N(A) \ A, covers E2
+    by a vertex cover B subseteq N(A) \ A, extends (N(A) \ A) \ B to a maximal
+    independent set in V \ A, and bounds the remaining vertices in A via path
+    covers and leaf-path counting across four cases on (|E2|, p(G)).
+  authors:
+    - name: "Yahya Baher Al-Askary"
+      github: "YahyaBJ"
+      orcid: "0009-0002-6783-9102"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yahya Baher Al-Askary"
+      github: "YahyaBJ"
+      orcid: "0009-0002-6783-9102"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C38"]
+
+sources:
+  - title: "Lean 4 proof of Written on the Wall II Conjecture 418b"
+    authors:
+      - "Luke Ivers"
+    id: "https://doi.org/10.5281/zenodo.25133514"
+    type: "other"
+    relationship: "independently-proves"
+    note: >-
+      Prior Lean 4.36.0 proof archived on Zenodo on 2026-12-12 and referenced in
+      google-deepmind/formal-conjectures PR #10340. The formalization in this
+      repository was developed independently without inspecting Luke Ivers's
+      Lean proof and uses a different combinatorial method (edge partition
+      E = E1 union E2, vertex cover B of E2 in N(A) \ A, path-cover inequality,
+      and leaf-path counting). Because a prior archived proof exists, this
+      submission is classified as source-based (independently-proves).
+    author_endorsement: "not-contacted"
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web discussion"
+    location: "Conjecture 418b"
+    relationship: "background"
+    note: "Source of the conjecture statement."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c89aff535104632dcb4d9c0f53f182e8823b98fa/FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean"
+    relationship: "adapts"
+    note: >-
+      Source of the Lean statement. The theorem conjecture418b and the six
+      supporting definitions IsPathCover, pathCoverNumber, internalEdges,
+      IsDominating, IsNIndepDominatingSet, and indepDominationNumber are copied
+      verbatim from FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean
+      and FormalConjecturesForMathlib at commit
+      c89aff535104632dcb4d9c0f53f182e8823b98fa, where conjecture418b is tagged
+      research open. Changes: import Mathlib directly instead of
+      FormalConjecturesUtil, drop the @[category] and @[AMS] attributes, and
+      supply the proof in Solution.lean.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10340"
+    relationship: "other"
+    note: >-
+      Open pull request by Luke Ivers (2026-12-12) marking Conjecture 418b as
+      solved and linking to doi:10.5281/zenodo.25133514. Listed for attribution
+      and provenance; the proof here was constructed independently.
+
+status:
+  scope: >-
+    Proves WrittenOnTheWallII.GraphConjecture418b.conjecture418b in full
+    generality for every finite simple connected graph on more than three
+    vertices. The argument uses only 1 < Fintype.card alpha from the hypothesis
+    3 < Fintype.card alpha, and conjecture418b is the sole compared declaration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google Antigravity)"]
+      framework: "Google Antigravity with prover-swarm verification"
+      tool_setup: >-
+        Developed under the direction of Yahya Baher Al-Askary using Google
+        Antigravity (Gemini) for computational testing, proof discovery, and
+        writing and debugging the Lean 4.36.0 proof against Mathlib v4.36.0.
+        Local verification compiled Solution.lean with -DwarningAsError=true
+        (zero warnings), compiled Challenge.lean confirming only the single
+        expected sorry warning on conjecture418b, checked #print axioms, and ran
+        a local Comparator harness invoking Lean 4.36.0 in two modes of the same
+        kernel implementation (default and paranoid) alongside four independent
+        external checkers (lean4lean, NanoDa, con-leche, and con-ron).
+        Separately, .github/workflows/palomar-preflight.yml runs Palomar's
+        reusable mechanical verification workflow (Lean's default kernel,
+        con-ron, and NanoDa) on push.
+      cost:
+        wall_time: "one working session on 2026-12-13"
+        spend_usd: "not tracked"
+        hardware: "local Windows 11 + WSL2 machine for Lean 4.36.0 builds and kernel checks"
+      prompting_notes: >-
+        The maintainer selected the target from open Written on the Wall II
+        conjectures in google-deepmind/formal-conjectures, directed the
+        investigation and verification workflow, and reviewed the resulting
+        submission metadata. The AI agent proposed the edge-split and path-cover
+        proof strategy and wrote the Lean proof code.
+  spend_usd: "not tracked"
+  notes: >-
+    Yahya Baher Al-Askary directed the problem selection, workflow, and
+    submission; Google Antigravity (Gemini) performed proof search and Lean 4
+    formalization. The theorem statement and definitions were never modified.
+    Correctness rests on the Lean 4.36.0 kernel and the external checkers listed
+    above.
+
+fidelity:
+  divergences: >-
+    None relative to google-deepmind/formal-conjectures commit
+    c89aff535104632dcb4d9c0f53f182e8823b98fa. The theorem statement and all six
+    supporting SimpleGraph definitions match upstream verbatim.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Statement checked verbatim against google-deepmind/formal-conjectures main
+    (commit c89aff535104632dcb4d9c0f53f182e8823b98fa). Solution.lean compiles
+    with zero warnings under Lean 4.36.0 with -DwarningAsError=true, while
+    Challenge.lean emits only the single expected sorry warning on
+    conjecture418b. #print axioms reports only propext, Classical.choice, and
+    Quot.sound. Local Comparator checks passed under two modes of the Lean
+    4.36.0 kernel (default and paranoid, both the same kernel implementation)
+    together with four independent external checkers (lean4lean, NanoDa,
+    con-leche, and con-ron). No external human mathematical refereeing has taken
+    place yet.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture418b"
+  statements:
+    - source: "Written on the Wall II Conjecture 418b: i(G) <= alpha(G[V - A]) + |E(G[N(A)])| * p(G) for connected graphs of order n > 3"
+      lean: "WrittenOnTheWallII.GraphConjecture418b.conjecture418b"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved as stated over N using SimpleGraph.indepDominationNumber,
+        SimpleGraph.indepNum on G.induce (A^c), SimpleGraph.internalEdges, and
+        SimpleGraph.pathCoverNumber.
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0); google-deepmind/formal-conjectures for the formal
+  statement and graph definitions; Ermelinda DeLaViña for Written on the Wall
+  II; Luke Ivers for the prior archived proof at doi:10.5281/zenodo.25133514;
+  the Lean FRO Comparator tool and the lean4lean, NanoDa, con-leche, and con-ron
+  checkers.
