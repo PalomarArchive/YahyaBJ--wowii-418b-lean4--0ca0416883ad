@@ -13,12 +13,13 @@ project:
     neighborhood of A, |E(G[N(A)])| is the number of internal edges in N(A), and
     p(G) is the path covering number. The statement and six supporting graph
     definitions are copied verbatim from google-deepmind/formal-conjectures.
-    This proof was developed independently of Luke Ivers's 2026-12-12 Zenodo
-    formalization (doi:10.5281/zenodo.25133514) and splits the internal edges of
-    N(A) into A-incident edges E1 and outer edges E2 inside N(A) \ A, covers E2
-    by a vertex cover B subseteq N(A) \ A, extends (N(A) \ A) \ B to a maximal
-    independent set in V \ A, and bounds the remaining vertices in A via path
-    covers and leaf-path counting across four cases on (|E2|, p(G)).
+    This formalization was developed independently without inspecting Luke
+    Ivers's 2026-12-12 Zenodo formalization (doi:10.5281/zenodo.25133514). The
+    proof splits the internal edges of N(A) into A-incident edges E1 and outer
+    edges E2 inside N(A) \ A, covers E2 by a vertex cover B subseteq N(A) \ A,
+    extends (N(A) \ A) \ B to a maximal independent set in V \ A, and bounds
+    the remaining vertices in A via path covers and leaf-path counting across
+    four cases on (|E2|, p(G)).
   authors:
     - name: "Yahya Baher Al-Askary"
       github: "YahyaBJ"
@@ -34,29 +35,14 @@ classification:
   msc2020: ["05C69", "05C38"]
 
 sources:
-  - title: "Lean 4 proof of Written on the Wall II Conjecture 418b"
-    authors:
-      - "Luke Ivers"
-    id: "https://doi.org/10.5281/zenodo.25133514"
-    type: "other"
-    relationship: "independently-proves"
-    note: >-
-      Prior Lean 4.36.0 proof archived on Zenodo on 2026-12-12 and referenced in
-      google-deepmind/formal-conjectures PR #10340. The formalization in this
-      repository was developed independently without inspecting Luke Ivers's
-      Lean proof and uses a different combinatorial method (edge partition
-      E = E1 union E2, vertex cover B of E2 in N(A) \ A, path-cover inequality,
-      and leaf-path counting). Because a prior archived proof exists, this
-      submission is classified as source-based (independently-proves).
-    author_endorsement: "not-contacted"
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaViña"
     id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
     type: "web discussion"
     location: "Conjecture 418b"
-    relationship: "background"
-    note: "Source of the conjecture statement."
+    relationship: "formalizes"
+    note: "Source of the conjecture statement formalized and proved here."
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -73,12 +59,20 @@ related_formalizations:
       research open. Changes: import Mathlib directly instead of
       FormalConjecturesUtil, drop the @[category] and @[AMS] attributes, and
       supply the proof in Solution.lean.
+  - id: "https://doi.org/10.5281/zenodo.25133514"
+    relationship: "independent"
+    note: >-
+      Earlier Lean 4.36.0 proof of Written on the Wall II Conjecture 418b
+      archived on Zenodo by Luke Ivers on 2026-12-12 and referenced in
+      google-deepmind/formal-conjectures PR #10340. The formalization in this
+      repository was developed independently without inspecting Luke Ivers's
+      Lean code.
   - id: "https://github.com/google-deepmind/formal-conjectures/pull/10340"
     relationship: "other"
     note: >-
       Open pull request by Luke Ivers (2026-12-12) marking Conjecture 418b as
       solved and linking to doi:10.5281/zenodo.25133514. Listed for attribution
-      and provenance; the proof here was constructed independently.
+      and provenance; the formalization here was developed independently.
 
 status:
   scope: >-

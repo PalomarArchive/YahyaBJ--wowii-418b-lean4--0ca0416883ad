@@ -12,9 +12,9 @@ In `Challenge.lean`, this theorem is copied verbatim from `google-deepmind/forma
 
 ## Prior work and independence
 
-On 2026-12-12, Luke Ivers archived a Lean 4.36.0 proof of Conjecture 418b on Zenodo (`https://doi.org/10.5281/zenodo.25133514`) and opened `google-deepmind/formal-conjectures` PR #10340. Accordingly, `formalization.yaml` classifies this repository as a source-based independent proof (`independently-proves`).
+On 2026-12-12, Luke Ivers archived a Lean 4.36.0 proof of Conjecture 418b on Zenodo (`https://doi.org/10.5281/zenodo.25133514`) and opened `google-deepmind/formal-conjectures` PR #10340. In `formalization.yaml`, E. DeLaViña's *Written on the Wall II* entry for Conjecture 418b is recorded as the source formalized here, and Luke Ivers's Zenodo archive is listed under `related_formalizations` as an independent earlier formalization.
 
-The formal proof in `Solution.lean` was constructed independently without inspecting Luke Ivers's Lean code, and it uses a different combinatorial strategy based on splitting the internal edges of $N(A)$ into $A$-incident and outer edges and applying a path-cover bound on the remaining vertices of $A$.
+The formal proof in `Solution.lean` was constructed independently without inspecting Luke Ivers's Lean code. Its argument splits the internal edges of $N(A)$ into $A$-incident and outer edges and bounds the remaining vertices of $A$ through path covers and leaf-path counting.
 
 ## Proof outline
 
